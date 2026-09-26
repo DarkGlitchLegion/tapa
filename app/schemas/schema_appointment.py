@@ -1,5 +1,4 @@
 from __future__ import annotations
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
 from app.schemas.schema_enums import AppointmentStatus
 from uuid import UUID

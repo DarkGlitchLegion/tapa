@@ -15,3 +15,8 @@ class AppointmentStatus(str, Enum):
 class SchoolStatus(str, Enum):
 	active = "active"
 	inactive = "inactive"
+
+
+class ShiftStatus(str, Enum):
+	active = "active"
+	inactive = "inactive"

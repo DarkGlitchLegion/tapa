@@ -13,6 +13,7 @@ from app.models.model_enum import AppointmentStatus
 if TYPE_CHECKING:
 	from app.models.model_hospital import Hospital
 	from app.models.model_school import School
+	from app.models.model_shift import Shift
 	from app.models.model_user import User
 
 
@@ -23,7 +24,7 @@ class Appointment(Base):
 	student_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"))
 	school_id: Mapped[UUID | None] = mapped_column(ForeignKey("schools.id"))
 	hospital_id: Mapped[UUID | None] = mapped_column(ForeignKey("hospitals.id"))
-	shift_id: Mapped[UUID | None] = mapped_column(Uuid, nullable=True)
+	shift_id: Mapped[UUID | None] = mapped_column(ForeignKey("shifts.id"))
 	coordinator_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"))
 	status: Mapped[AppointmentStatus] = mapped_column(
 		SqlEnum(AppointmentStatus), nullable=False, default=AppointmentStatus.pending
@@ -35,6 +36,7 @@ class Appointment(Base):
 	)
 	school: Mapped[School | None] = relationship(back_populates="appointments")
 	hospital: Mapped[Hospital | None] = relationship(back_populates="appointments")
+	shift: Mapped[Shift | None] = relationship(back_populates="appointments")
 	coordinator_user: Mapped[User | None] = relationship(
 		back_populates="coordinated_appointments", foreign_keys=[coordinator_id]
 	)
