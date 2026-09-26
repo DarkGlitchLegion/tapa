@@ -27,3 +27,7 @@ class Shift(Base):
     )
 
     appointments: Mapped[list[Appointment]] = relationship(back_populates="shift")
+
+    @property
+    def is_overnight(self) -> bool:
+        return self.end_time <= self.start_time
