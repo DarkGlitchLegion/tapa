@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from uuid import UUID
 
 class User(BaseModel):
-    model_config: ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid")
     
     first_name: str = Field(min_length=1, max_length=255)
     middle_name: str = Field(min_length=1, max_length=255)
