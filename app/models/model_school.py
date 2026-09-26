@@ -21,7 +21,9 @@ class School(Base):
 	id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
 	school_name: Mapped[str] = mapped_column(String(255), nullable=False)
 	address: Mapped[str] = mapped_column(String(255), nullable=False)
-	user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"))
+	user_id: Mapped[UUID | None] = mapped_column(
+		ForeignKey("users.id", use_alter=True, name="fk_schools_user_id_users")
+	)
 	created_by: Mapped[str] = mapped_column(String(255), nullable=False)
 	status: Mapped[SchoolStatus] = mapped_column(
 		SqlEnum(SchoolStatus), nullable=False, default=SchoolStatus.active

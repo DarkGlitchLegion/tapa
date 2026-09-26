@@ -21,7 +21,9 @@ class Hospital(Base):
 	address: Mapped[str] = mapped_column(String(255), nullable=False)
 	latitude: Mapped[str] = mapped_column(String(255), nullable=False)
 	longitude: Mapped[str] = mapped_column(String(255), nullable=False)
-	user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"))
+	user_id: Mapped[UUID | None] = mapped_column(
+		ForeignKey("users.id", use_alter=True, name="fk_hospitals_user_id_users")
+	)
 
 	owner: Mapped[User | None] = relationship(
 		back_populates="owned_hospitals", foreign_keys=[user_id]
