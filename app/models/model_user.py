@@ -24,6 +24,7 @@ class User(Base):
 	last_name: Mapped[str] = mapped_column(String(255), nullable=False)
 	email: Mapped[str] = mapped_column(String(255), nullable=False, unique=True)
 	phone: Mapped[str | None] = mapped_column(String(32), nullable=True)
+	password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
 	role_id: Mapped[UUID | None] = mapped_column(ForeignKey("roles.id"))
 	school_id: Mapped[UUID | None] = mapped_column(ForeignKey("schools.id"))
 	school_coor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"))

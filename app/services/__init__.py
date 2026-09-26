@@ -5,7 +5,12 @@ from app.services.appointment_service import (
 	list_appointments,
 	update_appointment,
 )
-from app.services.auth_service import authenticate_by_email, get_active_user_by_email
+from app.services.auth_service import (
+	authenticate_by_email,
+	get_active_user_by_email,
+	login_user,
+	register_user,
+)
 from app.services.hospital_service import (
 	create_hospital,
 	delete_hospital,
@@ -39,6 +44,7 @@ __all__ = [
 	"delete_shift",
 	"delete_user",
 	"get_active_user_by_email",
+	"login_user",
 	"get_appointment",
 	"get_hospital",
 	"get_role",
@@ -51,6 +57,7 @@ __all__ = [
 	"list_schools",
 	"list_shifts",
 	"list_users",
+	"register_user",
 	"update_appointment",
 	"update_hospital",
 	"update_role",

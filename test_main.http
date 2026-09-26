@@ -43,3 +43,26 @@ Accept: application/json
 
 GET http://127.0.0.1:8000/api/v1/auth/user?email=ana@example.com
 Accept: application/json
+
+###
+
+POST http://127.0.0.1:8000/api/v1/auth/register
+Content-Type: application/json
+
+{
+	"first_name": "Ana",
+	"middle_name": "Maria",
+	"last_name": "Lopez",
+	"email": "ana@example.com",
+	"password": "correct horse battery"
+}
+
+###
+
+POST http://127.0.0.1:8000/api/v1/auth/login
+Content-Type: application/json
+
+{
+	"email": "ana@example.com",
+	"password": "correct horse battery"
+}
