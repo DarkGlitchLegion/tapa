@@ -9,3 +9,37 @@ GET http://127.0.0.1:8000/hello/User
 Accept: application/json
 
 ###
+
+GET http://127.0.0.1:8000/api/v1/roles
+Accept: application/json
+
+###
+
+POST http://127.0.0.1:8000/api/v1/roles
+Content-Type: application/json
+
+{
+	"role_name": "Coordinator",
+	"description": "Coordinates placements"
+}
+
+###
+
+POST http://127.0.0.1:8000/api/v1/shifts
+Content-Type: application/json
+
+{
+	"name": "Morning",
+	"start_time": "08:00:00",
+	"end_time": "12:00:00"
+}
+
+###
+
+GET http://127.0.0.1:8000/api/v1/shifts?active_only=true
+Accept: application/json
+
+###
+
+GET http://127.0.0.1:8000/api/v1/auth/user?email=ana@example.com
+Accept: application/json
